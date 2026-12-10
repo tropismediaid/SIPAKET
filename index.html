@@ -270,6 +270,20 @@
         font-family: 'Inter', Arial, sans-serif;
       }
     }
+
+    @keyframes sipaketLaser {
+      0%, 100% { top: 18%; opacity: 0.85; }
+      50% { top: 78%; opacity: 1; }
+    }
+    .sipaket-laser-line {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ef4444, #f87171, #ef4444, transparent);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+      animation: sipaketLaser 2.2s ease-in-out infinite;
+    }
   </style>
 </head>
 
@@ -537,27 +551,20 @@
   </aside>
 
   <!-- CONTENT CONTAINER (WRAPPER KONTEN & MOBILE HEADER) -->
-  <div class="flex-1 flex flex-col h-full overflow-hidden min-w-0">
+  <div class="flex-1 flex flex-col h-full overflow-hidden min-w-0 pb-16 md:pb-0">
 
     <!-- MOBILE TOP BAR (TAMPIL HANYA DI LAYAR MOBILE <= 768px) -->
     <header id="mobileTopBar"
-      class="md:hidden bg-slate-950 border-b border-slate-800 px-3.5 py-2.5 flex items-center justify-between shrink-0 z-30 select-none">
-      <div class="flex items-center gap-2.5">
-        <button onclick="toggleSidebar(true)"
-          class="p-2 text-slate-400 hover:text-white bg-slate-900 border border-slate-800 rounded-lg active:bg-slate-800 focus:outline-none"
-          aria-label="Buka Menu">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-        <div class="flex items-center gap-2">
-          <div class="app-logo w-7 h-7 rounded-full shrink-0 ring-1 ring-blue-500/20 shadow-xs"></div>
-          <span class="font-bold text-slate-100 tracking-tight text-xs">SIPAKET</span>
-        </div>
-      </div>
+      class="md:hidden bg-slate-950/95 backdrop-blur border-b border-slate-800/80 px-3.5 py-2.5 flex items-center justify-between shrink-0 z-30 select-none">
       <div class="flex items-center gap-2">
-        <span class="text-xs font-bold text-indigo-400 truncate max-w-[120px]" id="mobileActiveUser">-</span>
-        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded border border-slate-700 bg-slate-800 text-slate-400 hidden sm:inline-block" id="mobileActiveRole"></span>
+        <div class="app-logo w-7 h-7 rounded-lg shrink-0 ring-1 ring-indigo-500/30 shadow-xs"></div>
+        <span class="font-black text-white tracking-tight text-sm">SIPAKET</span>
+        <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 tracking-wide">PRO V6.1</span>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-800 rounded-full px-2.5 py-1">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        <span class="text-[11px] font-bold text-slate-200 truncate max-w-[110px]" id="mobileActiveUser">-</span>
+        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 hidden sm:inline-block" id="mobileActiveRole"></span>
       </div>
     </header>
 
@@ -574,58 +581,97 @@
         <span>Mode Pantau (Read-Only): Akun Anda berstatus <strong>Auditor / Ekspedisi</strong> sehingga input pemindaian fisik dinonaktifkan.</span>
       </div>
 
-      <!-- Setup Header: Responsive Stacked Grid di Mobile, Horizontal di Desktop -->
+      <!-- Setup Header: Compact Card di Mobile, Horizontal di Desktop -->
       <header
-        class="bg-slate-900 border border-slate-800 p-3 rounded-lg shadow-sm mb-3 sm:mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 z-10 shrink-0">
-        <div
-          class="text-xs font-bold text-slate-400 uppercase tracking-wider shrink-0 flex items-center justify-between sm:justify-start">
-          <span>SETUP:</span>
+        class="bg-slate-900/95 border border-slate-800 p-3 rounded-xl shadow-sm mb-3 sm:mb-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 z-10 shrink-0">
+        <div class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider shrink-0 flex items-center justify-between">
+          <span>SETUP PALET</span>
+          <span class="sm:hidden text-[10px] font-semibold text-emerald-400 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> LIVE SCAN
+          </span>
         </div>
-        <div class="grid grid-cols-2 sm:flex sm:flex-row gap-2 flex-1">
-          <input type="text" id="palletId" placeholder="Kode Palet"
-            class="w-full sm:w-44 bg-slate-950 border border-slate-700 text-white placeholder-slate-500 py-2 sm:py-1.5 px-3 rounded text-sm uppercase font-bold focus:border-indigo-500 outline-none">
-          <input type="number" id="targetKoli" placeholder="Target Koli"
-            class="w-full sm:w-28 bg-slate-950 border border-slate-700 text-white placeholder-slate-500 py-2 sm:py-1.5 px-3 rounded text-sm focus:border-indigo-500 outline-none">
-          <input type="text" id="operatorName" placeholder="Operator"
-            class="w-full sm:w-32 bg-slate-950 border border-slate-700 text-white placeholder-slate-500 py-2 sm:py-1.5 px-3 rounded text-sm focus:border-indigo-500 outline-none"
-            readonly>
-          <input type="text" id="zoneLocation" placeholder="Zona (Staging)"
-            class="w-full sm:w-32 bg-slate-950 border border-slate-700 text-white placeholder-slate-500 py-2 sm:py-1.5 px-3 rounded text-sm focus:border-indigo-500 outline-none">
+        <div class="grid grid-cols-12 sm:flex sm:flex-row gap-2 flex-1">
+          <div class="col-span-8 sm:w-44 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 focus-within:border-indigo-500 transition-colors">
+            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Kode Palet</div>
+            <input type="text" id="palletId" placeholder="PLT-..."
+              class="w-full bg-transparent text-white placeholder-slate-600 text-xs sm:text-sm uppercase font-bold outline-none">
+          </div>
+          <div class="col-span-4 sm:w-28 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 focus-within:border-indigo-500 transition-colors">
+            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Target Koli</div>
+            <input type="number" id="targetKoli" placeholder="0"
+              class="w-full bg-transparent text-white placeholder-slate-600 text-xs sm:text-sm font-bold outline-none tabular-nums">
+          </div>
+          <div class="col-span-6 sm:w-32 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 focus-within:border-indigo-500 transition-colors">
+            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Zona (Staging)</div>
+            <input type="text" id="zoneLocation" placeholder="Staging..."
+              class="w-full bg-transparent text-white placeholder-slate-600 text-xs sm:text-sm font-semibold outline-none">
+          </div>
+          <div class="col-span-6 sm:w-32 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5">
+            <div class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Operator</div>
+            <input type="text" id="operatorName" placeholder="Operator"
+              class="w-full bg-transparent text-slate-300 placeholder-slate-600 text-xs sm:text-sm font-semibold outline-none"
+              readonly>
+          </div>
         </div>
       </header>
 
       <!-- Scanner Area & Progress: Stacked Vertikal di Mobile, 2-Kolom di Desktop -->
       <div class="flex-1 flex flex-col lg:flex-row gap-3 sm:gap-4 overflow-y-auto lg:overflow-hidden z-10">
         <!-- Area Laser Input & Tombol Simpan -->
-        <div class="w-full lg:w-[68%] flex flex-col gap-3 sm:gap-4 shrink-0">
+        <div class="w-full lg:w-[68%] flex flex-col gap-2.5 sm:gap-4 shrink-0">
+          <!-- Baris 3 Tombol Aksi Sejajar (Bebas Tabrakan di Mobile) -->
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="openCameraScanner('main')"
+              class="py-2 px-2 text-[11px] sm:text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+              title="Scan Barcode Menggunakan Kamera Belakang HP">
+              <span>📷</span> <span class="truncate">Scan Kamera</span>
+            </button>
+            <button type="button" onclick="openPasteBatchModal()"
+              class="py-2 px-2 text-[11px] sm:text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-300 hover:text-white border border-slate-700 rounded-xl flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+              title="Paste / Tempel Banyak Nomor Resi Sekaligus">
+              <span>📋</span> <span class="truncate">Paste Resi</span>
+            </button>
+            <button type="button" onclick="openBatchScanOverlay()"
+              class="py-2 px-2 text-[11px] sm:text-xs font-bold bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+              title="Buka Mode Pemindaian Cepat / Batch Scan HUD Layar Penuh">
+              <span class="text-amber-300">⚡</span> <span class="truncate">Scan Cepat</span>
+            </button>
+          </div>
+
           <div
-            class="bg-slate-900 border border-slate-800 p-5 sm:p-6 rounded-lg shadow-sm flex flex-col items-center justify-center flex-1 relative group min-h-[190px] sm:min-h-[220px]">
-            <div class="absolute top-3 left-3 flex items-center gap-2 text-xs font-bold text-slate-500">
+            class="bg-slate-900 border border-slate-800 p-4 sm:p-6 rounded-xl shadow-sm flex flex-col items-center justify-center flex-1 relative group">
+            <div class="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500 mb-2">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> LIVE SCAN ACTIVE
             </div>
-            <!-- Quick Actions Mode Cepat & Paste Multi-Resi -->
-            <div class="absolute top-2.5 right-3 flex items-center gap-1.5 sm:gap-2">
-              <button type="button" onclick="openCameraScanner('main')"
-                class="px-2.5 py-1 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded shadow-md flex items-center gap-1 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                title="Scan Barcode Menggunakan Kamera Belakang HP">
-                <span>📷</span> <span class="hidden sm:inline">Scan</span> Kamera
-              </button>
-              <button type="button" onclick="openPasteBatchModal()"
-                class="px-2.5 py-1 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-300 hover:text-white border border-indigo-500/30 rounded flex items-center gap-1 transition-all shadow-sm cursor-pointer"
-                title="Paste / Tempel Banyak Nomor Resi Sekaligus">
-                <span>📋</span> <span class="hidden sm:inline">Paste</span> Multi-Resi
-              </button>
-              <button type="button" onclick="openBatchScanOverlay()"
-                class="px-2.5 py-1 text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded shadow-md flex items-center gap-1 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                title="Buka Mode Pemindaian Cepat / Batch Scan HUD Layar Penuh">
-                <span class="text-amber-300">⚡</span> Mode Scan Cepat
-              </button>
-            </div>
-            <label class="text-slate-400 font-medium mb-2.5 text-xs sm:text-sm">Scan Barcode Resi</label>
-            <input type="text" id="scanInput"
-              class="w-full max-w-lg text-center text-xl sm:text-2xl font-bold tracking-widest py-3 sm:py-3.5 px-4 border border-slate-700 rounded-lg bg-slate-950 text-white scan-glow transition-all tabular-nums"
+
+            <!-- Viewfinder Barcode Frame (Klik untuk Scan Kamera HP) -->
+            <button type="button" onclick="openCameraScanner('main')"
+              class="relative w-full max-w-sm py-3.5 px-6 mb-3 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-cyan-500/50 transition-all flex flex-col items-center justify-center cursor-pointer group/vf"
+              title="Ketuk untuk membuka kamera belakang HP">
+              <!-- Cyan Viewfinder Corners -->
+              <span class="absolute top-1.5 left-1.5 w-4 h-4 border-t-2 border-l-2 border-cyan-400 rounded-tl"></span>
+              <span class="absolute top-1.5 right-1.5 w-4 h-4 border-t-2 border-r-2 border-cyan-400 rounded-tr"></span>
+              <span class="absolute bottom-1.5 left-1.5 w-4 h-4 border-b-2 border-l-2 border-cyan-400 rounded-bl"></span>
+              <span class="absolute bottom-1.5 right-1.5 w-4 h-4 border-b-2 border-r-2 border-cyan-400 rounded-br"></span>
+              <div class="relative w-36 h-11 flex items-center justify-center opacity-80 group-hover/vf:opacity-100 transition-opacity">
+                <svg viewBox="0 0 120 40" class="w-full h-full fill-slate-300/80">
+                  <rect x="4" y="4" width="4" height="32"/><rect x="11" y="4" width="2" height="32"/><rect x="16" y="4" width="6" height="32"/>
+                  <rect x="25" y="4" width="2" height="32"/><rect x="30" y="4" width="4" height="32"/><rect x="38" y="4" width="3" height="32"/>
+                  <rect x="44" y="4" width="6" height="32"/><rect x="53" y="4" width="2" height="32"/><rect x="58" y="4" width="5" height="32"/>
+                  <rect x="66" y="4" width="3" height="32"/><rect x="72" y="4" width="2" height="32"/><rect x="78" y="4" width="6" height="32"/>
+                  <rect x="87" y="4" width="3" height="32"/><rect x="93" y="4" width="4" height="32"/><rect x="100" y="4" width="2" height="32"/>
+                  <rect x="106" y="4" width="5" height="32"/><rect x="114" y="4" width="2" height="32"/>
+                </svg>
+                <div class="sipaket-laser-line"></div>
+              </div>
+              <span class="text-xs font-bold text-white mt-1.5">Scan Barcode Resi</span>
+              <span class="text-[10px] text-slate-400">Ketuk untuk kamera HP atau tembak laser</span>
+            </button>
+
+            <input type="text" id="scanInput" placeholder="Ketik / Tembak Laser Resi..."
+              class="w-full max-w-lg text-center text-lg sm:text-2xl font-bold tracking-widest py-2.5 sm:py-3.5 px-4 border border-slate-700 rounded-xl bg-slate-950 text-white placeholder-slate-600 scan-glow transition-all tabular-nums"
               autocomplete="off" autofocus>
-            <div class="mt-3 text-[11px] sm:text-xs text-slate-500 text-center">Pastikan kursor berada di dalam kotak
+            <div class="mt-2 text-[10px] sm:text-xs text-slate-500 text-center">Pastikan kursor berada di dalam kotak
               saat menembak laser</div>
           </div>
           <div class="flex gap-2.5">
@@ -2736,6 +2782,36 @@
     </div>
   </div>
 
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav id="mobileBottomNav"
+    class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur border-t border-slate-800/90 px-1 py-1.5 grid grid-cols-5 items-center no-print select-none">
+    <button id="mNavScanner" onclick="switchTab('scanner')"
+      class="flex flex-col items-center justify-center gap-0.5 py-1 text-cyan-400 font-bold text-[10px]">
+      <span class="text-base leading-none">📦</span>
+      <span>Live Scan</span>
+    </button>
+    <button id="mNavHistory" onclick="switchTab('history')"
+      class="flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-slate-200 font-medium text-[10px]">
+      <span class="text-base leading-none">📑</span>
+      <span>Riwayat</span>
+    </button>
+    <button id="mNavHandover" onclick="switchTab('handover')"
+      class="flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-slate-200 font-medium text-[10px]">
+      <span class="text-base leading-none">🚚</span>
+      <span>Serah Terima</span>
+    </button>
+    <button id="mNavAudit" onclick="switchTab('audit')"
+      class="flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-slate-200 font-medium text-[10px]">
+      <span class="text-base leading-none">🔍</span>
+      <span>Audit</span>
+    </button>
+    <button id="mNavMore" onclick="toggleSidebar(true)"
+      class="flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-slate-200 font-medium text-[10px]">
+      <span class="text-base leading-none">☰</span>
+      <span>Menu Lain</span>
+    </button>
+  </nav>
+
   <!-- ==================== MODAL CAMERA BARCODE SCANNER ==================== -->
   <div id="cameraScannerModal"
     class="fixed inset-0 z-[90] hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
@@ -3420,6 +3496,12 @@
           }
         }
         if (btn) btn.className = isActive ? aC : dC;
+        const mBtn = document.getElementById('mNav' + t);
+        if (mBtn) {
+          mBtn.className = isActive
+            ? 'flex flex-col items-center justify-center gap-0.5 py-1 text-cyan-400 font-bold text-[10px]'
+            : 'flex flex-col items-center justify-center gap-0.5 py-1 text-slate-400 hover:text-slate-200 font-medium text-[10px]';
+        }
       });
 
       if (targetTab === 'Scanner' && currentUserName !== '') document.getElementById('scanInput').focus();
